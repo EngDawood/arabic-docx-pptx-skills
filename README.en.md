@@ -32,7 +32,7 @@ From the Claude plugin directory once listed, or in Claude Code:
 
 ## What the plugin runs
 
-- The plugin is instructions and reference text only, with no scripts. For each file, Claude writes a short Python program in its working folder that builds the .docx or sets the direction of the .pptx by these references, then runs it in the same working environment.
+- The plugin is instructions and reference text, plus one script: `skills/arabic-pptx/scripts/rtl_pass.py` sets the direction of a .pptx (needs Python and lxml; `--check` only reports). For .docx files, Claude writes a short Python program in its working folder that builds the file by the references, then runs it in the same working environment.
 - When a library is missing, Claude installs `python-docx` or `lxml` from PyPI with pip.
 - To preview, it converts the file to PDF and images locally with LibreOffice and pdftoppm when they are present.
 - When converting a Claude Doc, it reads and exports the doc through the Claude Docs connector in your account.
